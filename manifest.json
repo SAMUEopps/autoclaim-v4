@@ -1,0 +1,28 @@
+{
+  "manifest_version": 4,
+  "name": "Deputy AutoClaim V4",
+  "version": "1.2",
+  "description": "Instantly claims GLO shifts directly from Deputy (no Gmail required). Includes keep-alive and auto-refresh.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.deputy.com/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.deputy.com/*"],
+      "js": [
+        "deputy/keepAlive.js",
+        "deputy/watcher.js",
+        "deputy/autoClaim.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
